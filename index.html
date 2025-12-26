@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Casio Calculator</title>
+<style>
+    body {
+        background: #222;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+    }
+
+    .calculator {
+        background: #444;
+        padding: 15px;
+        border-radius: 12px;
+        width: 260px;
+        box-shadow: 0 0 20px #000;
+    }
+
+    .screen {
+        background: #cce6cc;
+        color: #000;
+        font-size: 28px;
+        text-align: right;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 10px;
+        height: 40px;
+        overflow: hidden;
+    }
+
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+    button {
+        font-size: 18px;
+        padding: 15px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        background: #eee;
+    }
+
+    button.operator {
+        background: #ffb347;
+    }
+
+    button.equal {
+        background: #4CAF50;
+        color: white;
+        grid-column: span 2;
+    }
+
+    button.clear {
+        background: #ff4c4c;
+        color: white;
+    }
+
+    button:active {
+        transform: scale(0.95);
+    }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+    <div class="screen" id="screen">0</div>
+
+    <div class="buttons">
+        <button class="clear" onclick="clearScreen()">AC</button>
+        <button onclick="append('%')">%</button>
+        <button onclick="sqrt()">√</button>
+        <button class="operator" onclick="append('/')">÷</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button class="operator" onclick="append('*')">×</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button class="operator" onclick="append('-')">−</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button class="operator" onclick="append('+')">+</button>
+
+        <button onclick="append('0')">0</button>
+        <button onclick="append('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+let screen = document.getElementById("screen");
+
+function append(value) {
+    if (screen.innerText === "0") {
+        screen.innerText = value;
+    } else {
+        screen.innerText += value;
+    }
+}
+
+function clearScreen() {
+    screen.innerText = "0";
+}
+
+function calculate() {
+    try {
+        screen.innerText = eval(screen.innerText);
+    } catch {
+        screen.innerText = "Error";
+    }
+}
+
+function sqrt() {
+    try {
+        screen.innerText = Math.sqrt(eval(screen.innerText));
+    } catch {
+        screen.innerText = "Error";
+    }
+}
+</script>
+
+</body>
+</html>
